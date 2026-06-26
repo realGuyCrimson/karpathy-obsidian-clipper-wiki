@@ -1,0 +1,25 @@
+# Dependencies
+node_modules/
+
+# Build outputs
+dist/
+
+# Logs
+*.log
+
+# Machine-specific native host config (contains local vault paths)
+native-host/config.json
+
+# Machine-specific native messaging manifest (contains absolute install path)
+native-host/com.agentlebots.claude_ingest.json
+
+# OS
+.DS_Store
+Thumbs.db
+desktop.ini
+
+# Editor
+.vscode/
+.idea/
+*.swp
+*.swo

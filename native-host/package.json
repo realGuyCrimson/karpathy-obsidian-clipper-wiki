@@ -1,0 +1,9 @@
+{
+  "name": "obsidian-claude-ingest-host",
+  "version": "2.0.0",
+  "private": true,
+  "description": "Native messaging host that mirrors an interactive claude session into the Obsidian Clipper popup.",
+  "dependencies": {
+    "node-pty": "^1.0.0"
+  }
+}

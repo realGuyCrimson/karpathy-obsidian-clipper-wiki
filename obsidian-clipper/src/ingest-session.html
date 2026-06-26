@@ -1,0 +1,59 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+	<meta charset="UTF-8">
+	<meta name="viewport" content="width=device-width, initial-scale=1.0">
+	<title>Claude Ingest</title>
+	<link rel="stylesheet" href="xterm.css">
+	<style>
+		:root { color-scheme: dark; }
+		* { box-sizing: border-box; }
+		html, body { height: 100%; margin: 0; }
+		body {
+			display: flex;
+			flex-direction: column;
+			background: #1a1b26;
+			color: #c0caf5;
+			font-family: -apple-system, "Segoe UI", Roboto, sans-serif;
+			font-size: 13px;
+		}
+		header {
+			display: flex;
+			align-items: center;
+			gap: 8px;
+			padding: 8px 12px;
+			background: #16161e;
+			border-bottom: 1px solid #2a2b3c;
+			flex: 0 0 auto;
+		}
+		.dot { width: 9px; height: 9px; border-radius: 50%; background: #565f89; flex: 0 0 auto; }
+		.dot.running { background: #7aa2f7; animation: pulse 1.2s infinite; }
+		.dot.exited { background: #9ece6a; }
+		.dot.error { background: #f7768e; }
+		@keyframes pulse { 0%,100%{opacity:1} 50%{opacity:.35} }
+		.title { font-weight: 600; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+		.title small { color: #565f89; font-weight: 400; margin-left: 6px; }
+		.status { margin-left: auto; color: #565f89; flex: 0 0 auto; }
+		button {
+			font: inherit; font-weight: 600;
+			border: 1px solid #f7768e; color: #f7768e; background: transparent;
+			border-radius: 6px; padding: 4px 12px; cursor: pointer; flex: 0 0 auto;
+		}
+		button:hover { background: rgba(247,118,142,.12); }
+		#term-wrap { flex: 1 1 auto; min-height: 0; padding: 6px 8px; background: #1a1b26; }
+		.xterm { height: 100%; }
+		#term-wrap .xterm-viewport::-webkit-scrollbar { width: 10px; }
+		#term-wrap .xterm-viewport::-webkit-scrollbar-thumb { background: #2a2b3c; border-radius: 5px; }
+	</style>
+</head>
+<body>
+	<header>
+		<span class="dot running" id="dot"></span>
+		<span class="title" id="title">Starting…<small id="cwd"></small></span>
+		<span class="status" id="status">connecting</span>
+		<button id="close">Close terminal</button>
+	</header>
+	<div id="term-wrap"></div>
+	<script src="ingest-session.js"></script>
+</body>
+</html>
